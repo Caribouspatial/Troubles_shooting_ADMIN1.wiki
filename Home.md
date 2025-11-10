@@ -1,14 +1,15 @@
-##Consignes
+## Consignes
 Ce template est destiné à vous aider à la rédaction d'un rapport de troubleshooting. La structure proposée vise à mettre en avant le raisonnement réalisé, et pas tant le résultat obtenu.
 
 En effet, l'important, dans l'apprentissage du troubleshooting, est d'appliquer une procédure systématique d'investigation reposant sur la collecte d'indices et sur la mise en avant des liens entre ces indices pour arriver à l'identification du problème. Un bug n'est pas résolu par la disparition du problème, mais bien par la compréhension profonde de ce qui s'est passé afin d'appliquer les corrections adéquates. Pour travailler spécifiquement cette démarche de recherche, nous vous recommandons fortement de ne pas consulter les fichiers de configuration avant d'avoir trouvé le bug. Cela vous permettra de vous focaliser sur les outils qui vous permettront d'analyser et observer le système.
 
 Pour utiliser ce template, vous pouvez soit "forker" le repository, soit copier/coller le contenu de cette page.
 
-##< Titre du travail >
-Auteur(s) :
-Date :
-##1. Bug Report
+## < Titre du travail >
+Auteur(s) :Aerts Justin
+Date :10/11/2025
+
+## 1. Bug Report
 Un bug report permet à l'utilisateur de documenter un problème afin que ceux qui s'occuperont de le résoudre disposent de suffisamment d'informations pour pouvoir reproduire le bug dans leur propre environnement de test.
 
 Il doit donc contenir les informations suivantes :
@@ -42,7 +43,7 @@ affichage de fichiers systèmes,
 nmap, ...
 Note : Au stade actuel, vous ne devez toujours pas aller examiner les fichiers de configuration. Ce sont vos déductions qui vous indiqueront où regarder dans les configs.
 
-##3. Identification et description du problème
+## 3. Identification et description du problème
 Sur base de vos indices, vous devriez à présent arriver à comprendre le problème.
 
 Décrivez et expliquez, sur base des indices récoltés, une hypothèse expliquant le bug observé. Il doit y avoir un lien clair entre les indices et l'hypothèse.
@@ -54,7 +55,7 @@ Hypothèse : mon fils a mangé le chocolat.
 Il y a bien un lien clair entre l'indice observé et l'hypothèse.
 Votre hypothèse devrait vous indiquer une erreur probable dans les configurations. Allez à présent vérifier dans les fichiers de configuration si elle est correcte.
 
-##4. Proposition de solution
+## 4. Proposition de solution
 Une fois le problème identifié, il faut le corriger.
 
 Expliquez les changements effectués pour rétablir l'état attendu du système.
