@@ -6,7 +6,7 @@ En effet, l'important, dans l'apprentissage du troubleshooting, est d'appliquer 
 Pour utiliser ce template, vous pouvez soit "forker" le repository, soit copier/coller le contenu de cette page.
 
 ## < Titre du travail >
-Auteur(s) :Aerts Justin
+Auteur(s) :Aerts Justin /n
 Date :10/11/2025
 
 ## 1. Bug Report
