@@ -7,7 +7,7 @@ Pour utiliser ce template, vous pouvez soit "forker" le repository, soit copier/
 
 ## Labo-Admin-I-2025-troubleshooting-dhcp-1
 Auteur(s) : Aerts Justin
-Date : 10/11/2025
+Date : 11/11/2025
 
 ## 1. Bug Report
 Un bug report permet à l'utilisateur de documenter un problème afin que ceux qui s'occuperont de le résoudre disposent de suffisamment d'informations pour pouvoir reproduire le bug dans leur propre environnement de test.
