@@ -5,7 +5,7 @@ En effet, l'important, dans l'apprentissage du troubleshooting, est d'appliquer 
 
 Pour utiliser ce template, vous pouvez soit "forker" le repository, soit copier/coller le contenu de cette page.
 
-## < Titre du travail >
+## Labo-Admin-I-2025-troubleshooting-dhcp-1
 Auteur(s) : Aerts Justin
 Date : 10/11/2025
 
@@ -17,6 +17,7 @@ Il doit donc contenir les informations suivantes :
 Description du système sur lequel le bug s'est produit (quel OS dans quelle version, quel logiciel dans quelle version, etc.).
 Les circonstances dans lesquelles le bug s'est produit (quelles étapes pour arriver au bug? Quels inputs?)
 Le bug observé : description du résultat obtenu par rapport au résultat normalement attendu.
+
 ##2. Collecte des symptômes
 Après la description du bug vient la phase d'enquête. Vous devez récolter un maximum d'indices pour faire la lumière sur le problème rencontré. Pour cela, à vous d'utiliser les bons outils !
 
