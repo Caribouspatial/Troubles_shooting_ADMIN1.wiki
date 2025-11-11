@@ -60,7 +60,8 @@ Le lien symbolique du dossier de config dns est vide et c'est visiblement le res
 <img width="806" height="338" alt="image" src="https://github.com/user-attachments/assets/77c144f1-873a-4bfb-8e72-871028533faf" />
 2) Pinger google.com
 <img width="808" height="513" alt="image" src="https://github.com/user-attachments/assets/69e6e411-58b8-4da4-a7ba-7167dd984f89" />
-
+Résumé des modifications
+La résolution dns ne fonctionne que sur le résolveur directement et pas sur les PC.
 
 
 
