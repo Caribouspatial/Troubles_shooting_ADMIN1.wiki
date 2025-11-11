@@ -54,6 +54,14 @@ Voici la config de base:
 <img width="824" height="580" alt="image" src="https://github.com/user-attachments/assets/6b12dd4d-ac2b-4e18-b8f4-1b913bb0bac9" />
 Voici ma modification:
 <img width="816" height="512" alt="image" src="https://github.com/user-attachments/assets/8a80aca5-8871-4cda-b1c7-53d604902e13" />
+Le lien symbolique du dossier de config dns est vide et c'est visiblement le resolv.conf dans /etc et non pas celui dans /etc/systemd qui est utilisé.Je vais remplir avec les information dont j'ai besoin.
+
+1) Réécrire à l'intérieure du fichier:
+<img width="806" height="338" alt="image" src="https://github.com/user-attachments/assets/77c144f1-873a-4bfb-8e72-871028533faf" />
+2) Pinger google.com
+<img width="808" height="513" alt="image" src="https://github.com/user-attachments/assets/69e6e411-58b8-4da4-a7ba-7167dd984f89" />
+
+
 
 
 
