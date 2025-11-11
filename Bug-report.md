@@ -28,7 +28,34 @@ root@atelier:/# ip addr show
 76: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UNKNOWN group default qlen 1000
     link/ether e6:e3:ac:6d:fd:3a brd ff:ff:ff:ff:ff:ff
 
-Mon analyse : le serveur DHCP ne donne pas adresse de sortie de réseau ou d'IP étant donné que le serveur DHCP et résolveur sont interchangé.
+## Mon analyse : le serveur DHCP ne donne pas adresse de sortie de réseau ou d'IP et se renvoie lui même comme DNS.
+## Correction :
+1) corriger la configuration dhcpd
+Version de départ : 
 <img width="891" height="604" alt="image" src="https://github.com/user-attachments/assets/c2c89e0d-ca0a-4516-91e3-58341e8ebb32" />
+Version corrigée :
+<img width="867" height="603" alt="image" src="https://github.com/user-attachments/assets/bca14b18-1cab-4a35-9b48-06924a61f29f" />
+
+2) Vérifier que les services fonctionnes : 
+ici le service dhcpd n'était pas allumé, j'ai utilisé la commande: service isc-dhcp-server restart
+<img width="960" height="782" alt="image" src="https://github.com/user-attachments/assets/e86d9df7-8286-4466-8cae-33487d7002d0" />
+
+pinger le gateway :
+<img width="1756" height="642" alt="image" src="https://github.com/user-attachments/assets/6596742c-a043-487f-9d62-3b52c929cbb1" />
+pinger 8.8.8.8 :
+<img width="1729" height="420" alt="image" src="https://github.com/user-attachments/assets/37dcabf7-6d1e-4fb3-b7c8-fdd9c2b0fd4a" />
+
+pinger avec un nom : ici (ping google.com) ne fonctionne pas
+<img width="851" height="420" alt="image" src="https://github.com/user-attachments/assets/437c8ba1-ba82-441b-b3b3-272a01616c8a" />
+
+3) Vérifier le fonctionnement du résolveur
+Dans la console du résolveur, faire #cd /etc/systemd, puis nano resolved.conf.
+Voici la config de base:
+<img width="824" height="580" alt="image" src="https://github.com/user-attachments/assets/6b12dd4d-ac2b-4e18-b8f4-1b913bb0bac9" />
+Voici ma modification:
+<img width="816" height="512" alt="image" src="https://github.com/user-attachments/assets/8a80aca5-8871-4cda-b1c7-53d604902e13" />
+
+
+
 
  
