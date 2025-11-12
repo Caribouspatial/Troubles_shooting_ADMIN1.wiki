@@ -1,5 +1,5 @@
 ## Mise en contexte
-
+Le réseau se trouve dans une machine virtuelle Linux Ubuntu et est simulée dans le logiciel GNS3.
 Dans les consignes données, il est demandé d'activer dans le serveur _résolveur _ le service "bind -g" dans le répertoire /etc/named/. Le répertoire named n'existe pas dans ma version.
   
 
@@ -44,7 +44,6 @@ pinger le gateway :
 <img width="1756" height="642" alt="image" src="https://github.com/user-attachments/assets/6596742c-a043-487f-9d62-3b52c929cbb1" />
 pinger 8.8.8.8 :
 <img width="1729" height="420" alt="image" src="https://github.com/user-attachments/assets/37dcabf7-6d1e-4fb3-b7c8-fdd9c2b0fd4a" />
-
 pinger avec un nom : ici (ping google.com) ne fonctionne pas
 <img width="851" height="420" alt="image" src="https://github.com/user-attachments/assets/437c8ba1-ba82-441b-b3b3-272a01616c8a" />
 
@@ -60,8 +59,9 @@ Le lien symbolique du dossier de config dns est vide et c'est visiblement le res
 <img width="806" height="338" alt="image" src="https://github.com/user-attachments/assets/77c144f1-873a-4bfb-8e72-871028533faf" />
 2) Pinger google.com
 <img width="808" height="513" alt="image" src="https://github.com/user-attachments/assets/69e6e411-58b8-4da4-a7ba-7167dd984f89" />
-Résumé des modifications
-La résolution dns ne fonctionne que sur le résolveur directement et pas sur les PC.
+## Résumé des modifications:
+Le protocole dhcp fonctionne, les pc ont accès au routeur et à internet, mais uniquement avec des addresses ip.
+La résolution dns ne fonctionne pas car le service "bind -g" n'a pas été activé. La modification faite ci-dessus ne fonctionne pas en dehors du résolveur.
 
 
 
