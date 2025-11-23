@@ -20,7 +20,7 @@ ping: www.google.com : Temporary failure in name resolution
 ##2. Collecte des symptômes
 - "Temporary failure in name resolution" veut dire que le service DNS ne répond pas
 - Depuis le terminal du poste "direction" faire un ping 8.8.8.8 (hôte distant) pour vérifier que "dhcp" fonctionne correctement: 
-    - Résultat attendu : Le ping doit recevoir une réponse positice
+    - Résultat attendu : Le ping doit recevoir une réponse positive
     - Résultat obtenu : Le ping reçoit une réponse positive
 Image du résultat:
 <img width="717" height="243" alt="image" src="https://github.com/user-attachments/assets/b51834b9-6561-4eb3-81af-e2a8deeca557" />
@@ -57,10 +57,10 @@ Pour vérifier que le changement résous le problème, relancer le service "name
 - Résultat obtenu : voir image ci-dessous
 <img width="660" height="298" alt="image" src="https://github.com/user-attachments/assets/56039844-2d9e-4d38-a42c-3aced083399b" />
 Le ping à réussi
-Pour être sur vérifion dans le terminal "atelier":
+Pour être sûr vérifions dans le terminal "atelier":
 <img width="808" height="335" alt="image" src="https://github.com/user-attachments/assets/c9879d12-cbe9-4504-b314-a68ad48ac908" />
-En démmarant le service "named" du serveur "soa" on peut aussi atteindre www.woodytoys.lab.
-ping: woodytoys.lab: Name or service not known
+En démmarant le service "named" du serveur "soa" on peut pinger www.woodytoys.lab.
+<img width="812" height="283" alt="image" src="https://github.com/user-attachments/assets/9128aa2f-2043-4989-99b4-7da09f779273" />
 
 
 
