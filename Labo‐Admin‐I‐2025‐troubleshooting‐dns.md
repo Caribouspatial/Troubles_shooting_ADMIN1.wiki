@@ -14,8 +14,7 @@ Afin de trouver les bugs dans cette simulation, il faut:
 - Démarrer les services "dhcpd -d" de "dhcp" et "named -g" de "resolver" dans leur répertoire respectif soit /etc/dhcp/ et  /etc/bind/.
 - Depuis le terminal du poste "direction" faire un ping de www.google.com.
 
-Résultat du ping:
-ping: www.google.com : Temporary failure in name resolution
+Résultat du ping: "ping: www.google.com : Temporary failure in name resolution"
 
 ## 2. Collecte des symptômes
 - "Temporary failure in name resolution" veut dire que le service DNS ne répond pas
@@ -39,16 +38,16 @@ Il semble que le service DNS soit mal configuré voir pas configuré du tout. Le
 - Vérifier la configuration "etc/bind/named.conf" de "resolver"
 Config "resolver" avant modification: 
 <img width="524" height="646" alt="image" src="https://github.com/user-attachments/assets/cf51a068-4890-40c7-89d8-ad8307f7c97e" />
-# Observations:
+ Observations:
 - le réseaux local pour les demandes récursives n'est pas le bon, le bon réseaux est: 192.168.0.0/24
 - la config renvoi bien vers le serveur "soa" pour les requêtes sur "woodytoys.lab" : 192.168.0.3
 - la config du serveur "soa" nest pas à modifier, mais pour pinger www.woodytoys.lab il faut activer le service "named"
 
-# À modifier:
+ À modifier:
 - le réseaux local de réponse des demandes récursives (192.168.0.0/24)
 - activer le service de "soa"
 
-# Config "resolver" après modification : 
+ Config "resolver" après modification : 
 <img width="478" height="635" alt="image" src="https://github.com/user-attachments/assets/201bf83e-9b9f-4af2-86ff-bf19b03d0b4c" />
 
 
