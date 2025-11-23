@@ -41,25 +41,28 @@ Config "resolver" avant modification:
 <img width="524" height="646" alt="image" src="https://github.com/user-attachments/assets/cf51a068-4890-40c7-89d8-ad8307f7c97e" />
 Observations:
 - le réseaux local pour les demandes récursives n'est pas le bon, le bon réseaux est: 192.168.0.0/24
-- la config renvoit bien vers le serveur "soa" pour les requêtes sur "woodytoys.lab" : 192.168.0.3
+- la config renvoi bien vers le serveur "soa" pour les requêtes sur "woodytoys.lab" : 192.168.0.3
+- la config du serveur "soa" nest pas à modifier, mais pour pinger www.woodytoys.lab il faut activer le service "named"
 
-Observation:
-- la config ne spécifie pas la validation dnssec (sécurité dns)
 À modifier:
 - le réseaux local de réponse des demandes récursives (192.168.0.0/24)
+- activer le service de "soa"
+
 Config "resolver" après modification : 
 <img width="478" height="635" alt="image" src="https://github.com/user-attachments/assets/201bf83e-9b9f-4af2-86ff-bf19b03d0b4c" />
-Config "soa" après modification :
-<img width="494" height="582" alt="image" src="https://github.com/user-attachments/assets/680f69f2-3d32-43ed-b15a-dfa741289bb9" />
+
 
 ## Validation
+
 Pour vérifier que le changement résous le problème, relancer le service "named -g" et depuis le terminal "direction", faire un ping www.google.com.
 - Résultat attendu : un retour de ping positif
 - Résultat obtenu : voir image ci-dessous
+
 <img width="660" height="298" alt="image" src="https://github.com/user-attachments/assets/56039844-2d9e-4d38-a42c-3aced083399b" />
-Le ping à réussi
+Le ping à réussi !
 Pour être sûr vérifions dans le terminal "atelier":
 <img width="808" height="335" alt="image" src="https://github.com/user-attachments/assets/c9879d12-cbe9-4504-b314-a68ad48ac908" />
+
 En démmarant le service "named" du serveur "soa" on peut pinger www.woodytoys.lab.
 <img width="812" height="283" alt="image" src="https://github.com/user-attachments/assets/9128aa2f-2043-4989-99b4-7da09f779273" />
 
