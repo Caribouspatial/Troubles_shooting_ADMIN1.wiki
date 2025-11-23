@@ -4,11 +4,11 @@ Date : 23/11/2025
 Usage des IAG : non
 
 ## 1. Bug Report
-- aucune indication sur le problème n'est donnée.
-- 
+- aucune indication sur le problème n'est donnée. 
 
 Voici une représentation du réseau où se trouve le problème:
 <img width="822" height="654" alt="image" src="https://github.com/user-attachments/assets/c0ba6933-7a9e-469e-a264-3dcf3296fe8c" />
+
 Afin de trouver les bugs dans cette simulation, il faut:
 - Allumer l'ensemble des machines de la simulation.
 - Démarrer les services "dhcpd -d" de "dhcp" et "named -g" de "resolver" dans leur répertoire respectif soit /etc/dhcp/ et  /etc/bind/.
@@ -41,8 +41,7 @@ Config "resolver" avant modification:
 Observations:
 - le réseaux local pour les demandes récursives n'est pas le bon, le bon réseaux est: 192.168.0.0/24
 - la config renvoit bien vers le serveur "soa" pour les requêtes sur "woodytoys.lab" : 192.168.0.3
-Config "soa" avant modification : 
-<img width="536" height="547" alt="image" src="https://github.com/user-attachments/assets/6548329a-62d4-4ace-b511-71936bbc8146" />
+
 Observation:
 - la config ne spécifie pas la validation dnssec (sécurité dns)
 À modifier:
@@ -52,7 +51,6 @@ Config "resolver" après modification :
 Config "soa" après modification :
 <img width="494" height="582" alt="image" src="https://github.com/user-attachments/assets/680f69f2-3d32-43ed-b15a-dfa741289bb9" />
 
-
 ## Validation
 Pour vérifier que le changement résous le problème, relancer le service "named -g" et depuis le terminal "direction", faire un ping www.google.com.
 - Résultat attendu : un retour de ping positif
@@ -61,5 +59,8 @@ Pour vérifier que le changement résous le problème, relancer le service "name
 Le ping à réussi
 Pour être sur vérifion dans le terminal "atelier":
 <img width="808" height="335" alt="image" src="https://github.com/user-attachments/assets/c9879d12-cbe9-4504-b314-a68ad48ac908" />
+En démmarant le service "named" du serveur "soa" on peut aussi atteindre www.woodytoys.lab.
+ping: woodytoys.lab: Name or service not known
+
 
 
