@@ -1,13 +1,7 @@
-## Consignes
-Ce template est destiné à vous aider à la rédaction d'un rapport de troubleshooting. La structure proposée vise à mettre en avant le raisonnement réalisé, et pas tant le résultat obtenu.
-
-En effet, l'important, dans l'apprentissage du troubleshooting, est d'appliquer une procédure systématique d'investigation reposant sur la collecte d'indices et sur la mise en avant des liens entre ces indices pour arriver à l'identification du problème. Un bug n'est pas résolu par la disparition du problème, mais bien par la compréhension profonde de ce qui s'est passé afin d'appliquer les corrections adéquates. Pour travailler spécifiquement cette démarche de recherche, nous vous recommandons fortement de ne pas consulter les fichiers de configuration avant d'avoir trouvé le bug. Cela vous permettra de vous focaliser sur les outils qui vous permettront d'analyser et observer le système.
-
-Pour utiliser ce template, vous pouvez soit "forker" le repository, soit copier/coller le contenu de cette page.
-
-## Labo-Admin-I-2025-troubleshooting-dhcp-1
+## Troubleshooting DNS
 Auteur(s) : Aerts Justin
-Date : 11/11/2025
+Date : 23/11/2025 - 25/11/2025
+Usage des IAG : !!!!
 
 ## 1. Bug Report
 Un bug report permet à l'utilisateur de documenter un problème afin que ceux qui s'occuperont de le résoudre disposent de suffisamment d'informations pour pouvoir reproduire le bug dans leur propre environnement de test.
