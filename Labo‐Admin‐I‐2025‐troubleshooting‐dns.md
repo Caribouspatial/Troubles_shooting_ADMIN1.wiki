@@ -1,59 +1,65 @@
-## Troubleshooting DNS
+## Troubleshooting DNS Situation 1
 Auteur(s) : Aerts Justin
-Date : 23/11/2025 - 25/11/2025
-Usage des IAG : !!!!
+Date : 23/11/2025
+Usage des IAG : non
 
 ## 1. Bug Report
-Un bug report permet à l'utilisateur de documenter un problème afin que ceux qui s'occuperont de le résoudre disposent de suffisamment d'informations pour pouvoir reproduire le bug dans leur propre environnement de test.
+- aucune indication sur le problème n'est donnée.
+- 
 
-Il doit donc contenir les informations suivantes :
+Voici une représentation du réseau où se trouve le problème:
+<img width="822" height="654" alt="image" src="https://github.com/user-attachments/assets/c0ba6933-7a9e-469e-a264-3dcf3296fe8c" />
+Afin de trouver les bugs dans cette simulation, il faut:
+- Allumer l'ensemble des machines de la simulation.
+- Démarrer les services "dhcpd -d" de "dhcp" et "named -g" de "resolver" dans leur répertoire respectif soit /etc/dhcp/ et  /etc/bind/.
+- Depuis le terminal du poste "direction" faire un ping de www.google.com.
 
-Description du système sur lequel le bug s'est produit (quel OS dans quelle version, quel logiciel dans quelle version, etc.).
-Les circonstances dans lesquelles le bug s'est produit (quelles étapes pour arriver au bug? Quels inputs?)
-Le bug observé : description du résultat obtenu par rapport au résultat normalement attendu.
+Résultat du ping:
+ping: www.google.com : Temporary failure in name resolution
 
 ##2. Collecte des symptômes
-Après la description du bug vient la phase d'enquête. Vous devez récolter un maximum d'indices pour faire la lumière sur le problème rencontré. Pour cela, à vous d'utiliser les bons outils !
+- "Temporary failure in name resolution" veut dire que le service DNS ne répond pas
+- Depuis le terminal du poste "direction" faire un ping 8.8.8.8 (hôte distant) pour vérifier que "dhcp" fonctionne correctement: 
+    - Résultat attendu : Le ping doit recevoir une réponse
+    - Résultat obtenu : Le ping reçoit une réponse
+Image du résultat:
+<img width="717" height="243" alt="image" src="https://github.com/user-attachments/assets/b51834b9-6561-4eb3-81af-e2a8deeca557" />
 
-Dans ce rapport, pour chaque outil utilisé :
+- Placer une capture Wireshark sur la connexion entre le switch et le "resolver" et faire un ping www.google.com depuis "direction":
+<img width="1340" height="429" alt="image" src="https://github.com/user-attachments/assets/6e7e41b3-68ae-4e96-8bf0-e29b96a5188e" />
 
-Nommez-le
-Indiquez sur quelle machine (ou lien) vous l'utilisez, et avec quels paramètres
-Indiquez quel serait le résultat que vous obtiendriez en situation normale (= output attendu)
-Donnez l'output obtenu (screenshot ou output textuel selon les circonstances)
-Indiquez ce que vous déduisez de cet output (comparaison output attendu/output obtenu + analyse)
-Liste des outils :
-Dans le cadre de ce cours, vous devez autant que possible utiliser systématiquement :
+192.168.0.11 est l'IP de "direction" et 192.168.0.2 est l'IP de "resolver". On observe que "direction" envoie une demande DNS IPV4 (type A) et IPV6 (type AAAA) à "resolver", mais que les demandes sont refusée par le serveur. Par la même occasion, "dhcp" donne bien la bonne adresse de serveur DNS.
 
-Wireshark,
-netstat,
-les logs du/des services concernés
-Selon les cas, vous pourriez aussi utiliser :
-
-ping,
-traceroute,
-ip a,
-dig/nslookup,
-affichage de fichiers systèmes,
-nmap, ...
-Note : Au stade actuel, vous ne devez toujours pas aller examiner les fichiers de configuration. Ce sont vos déductions qui vous indiqueront où regarder dans les configs.
 
 ## 3. Identification et description du problème
-Sur base de vos indices, vous devriez à présent arriver à comprendre le problème.
-
-Décrivez et expliquez, sur base des indices récoltés, une hypothèse expliquant le bug observé. Il doit y avoir un lien clair entre les indices et l'hypothèse.
-Exemple fictif et non technique :
-
-Mon "bug" est la disparition du chocolat de l'armoire à friandise alors qu'il y avait une tablette complète une heure plus tôt.
-J'investigue et récolte un indice : mon fils a du chocolat sur le visage
-Hypothèse : mon fils a mangé le chocolat.
-Il y a bien un lien clair entre l'indice observé et l'hypothèse.
-Votre hypothèse devrait vous indiquer une erreur probable dans les configurations. Allez à présent vérifier dans les fichiers de configuration si elle est correcte.
+Il semble que le service DNS soit mal configuré voir pas configuré du tout. Le serveur "resolver" reçoit les demande DNS mais ne les traites pas.
 
 ## 4. Proposition de solution
-Une fois le problème identifié, il faut le corriger.
+- Vérifier la configuration "etc/bind/named.conf" de "resolver"
+Config "resolver" avant modification: 
+<img width="524" height="646" alt="image" src="https://github.com/user-attachments/assets/cf51a068-4890-40c7-89d8-ad8307f7c97e" />
+Observations:
+- le réseaux local pour les demandes récursives n'est pas le bon, le bon réseaux est: 192.168.0.0/24
+- la config renvoit bien vers le serveur "soa" pour les requêtes sur "woodytoys.lab" : 192.168.0.3
+Config "soa" avant modification : 
+<img width="536" height="547" alt="image" src="https://github.com/user-attachments/assets/6548329a-62d4-4ace-b511-71936bbc8146" />
+Observation:
+- la config ne spécifie pas la validation dnssec (sécurité dns)
+À modifier:
+- le réseaux local de réponse des demandes récursives (192.168.0.0/24)
+Config "resolver" après modification : 
+<img width="478" height="635" alt="image" src="https://github.com/user-attachments/assets/201bf83e-9b9f-4af2-86ff-bf19b03d0b4c" />
+Config "soa" après modification :
+<img width="494" height="582" alt="image" src="https://github.com/user-attachments/assets/680f69f2-3d32-43ed-b15a-dfa741289bb9" />
 
-Expliquez les changements effectués pour rétablir l'état attendu du système.
-Validez votre résolution :
-donnez les commandes à utiliser pour prouver que le bug est résolu.
-montrer une preuve (screenshot) que c'est bien le cas
+
+## Validation
+Pour vérifier que le changement résous le problème, relancer le service "named -g" et depuis le terminal "direction", faire un ping www.google.com.
+- Résultat attendu : un retour de ping positif
+- Résultat obtenu :
+<img width="660" height="298" alt="image" src="https://github.com/user-attachments/assets/56039844-2d9e-4d38-a42c-3aced083399b" />
+Le ping à réussi
+Pour être sur vérifion dans le terminal "atelier":
+<img width="808" height="335" alt="image" src="https://github.com/user-attachments/assets/c9879d12-cbe9-4504-b314-a68ad48ac908" />
+
+
