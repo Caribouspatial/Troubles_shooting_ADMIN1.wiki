@@ -22,8 +22,8 @@ ping: www.google.com : Temporary failure in name resolution
 - Depuis le terminal du poste "direction" faire un ping 8.8.8.8 (hôte distant) pour vérifier que "dhcp" fonctionne correctement: 
     - Résultat attendu : Les paquets des pings doivent être transmis
     - Résultat obtenu : Les paquets des pings sont transmis correctement
-
 Image du résultat:
+
 <img width="717" height="243" alt="image" src="https://github.com/user-attachments/assets/b51834b9-6561-4eb3-81af-e2a8deeca557" />
 
 - Placer une capture Wireshark sur la connexion entre le switch et le "resolver" et faire un ping www.google.com depuis "direction":
