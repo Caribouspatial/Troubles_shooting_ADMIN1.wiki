@@ -20,8 +20,9 @@ ping: www.google.com : Temporary failure in name resolution
 ##2. Collecte des symptômes
 - "Temporary failure in name resolution" veut dire que le service DNS ne répond pas
 - Depuis le terminal du poste "direction" faire un ping 8.8.8.8 (hôte distant) pour vérifier que "dhcp" fonctionne correctement: 
-    - Résultat attendu : Le ping doit recevoir une réponse positive
-    - Résultat obtenu : Le ping reçoit une réponse positive
+    - Résultat attendu : Les paquets des pings doivent être transmis
+    - Résultat obtenu : Les paquets des pings sont transmis correctement
+
 Image du résultat:
 <img width="717" height="243" alt="image" src="https://github.com/user-attachments/assets/b51834b9-6561-4eb3-81af-e2a8deeca557" />
 
