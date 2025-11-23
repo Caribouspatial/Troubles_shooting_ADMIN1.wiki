@@ -1,7 +1,7 @@
 ## Troubleshooting DNS Situation 1
-Auteur(s) : Aerts Justin
-Date : 23/11/2025
-Usage des IAG : non
+- Auteur(s) : Aerts Justin
+- Date : 23/11/2025
+- Usage des IAG : [oui](https://claude.ai/share/418503e7-e883-4a6e-9157-2ccc0426008a)
 
 ## 1. Bug Report
 - aucune indication sur le problème n'est donnée. 
@@ -38,6 +38,7 @@ Il semble que le service DNS soit mal configuré voir pas configuré du tout. Le
 - Vérifier la configuration "etc/bind/named.conf" de "resolver"
 - Config "resolver" avant modification: 
 <img width="524" height="646" alt="image" src="https://github.com/user-attachments/assets/cf51a068-4890-40c7-89d8-ad8307f7c97e" />
+
 - Observations:
     - le réseaux local pour les demandes récursives n'est pas le bon, le bon réseaux est: 192.168.0.0/24
     - la config renvoi bien vers le serveur "soa" pour les requêtes sur "woodytoys.lab" : 192.168.0.3
