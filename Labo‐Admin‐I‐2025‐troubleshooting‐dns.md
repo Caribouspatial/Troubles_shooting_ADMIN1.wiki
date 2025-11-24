@@ -1,7 +1,7 @@
 ## Troubleshooting DNS Situation 1
 - Auteur(s) : Aerts Justin
 - Date : 23/11/2025
-- Usage des IAG : [oui](https://claude.ai/share/418503e7-e883-4a6e-9157-2ccc0426008a)
+- Usage des IAG : [oui](https://claude.ai/share/57b7edf3-e777-4b8e-97b6-0885a99f6a19)
 
 ## 1. Bug Report
 - aucune indication sur le problème n'est donnée. 
